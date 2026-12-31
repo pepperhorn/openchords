@@ -33,16 +33,18 @@ jobs:
       - name: Upgrade npm
         if: steps.changes.outputs.skip != 'true'
         run: npm install -g npm@^11.5.1
+      - uses: pnpm/action-setup@v4
+        if: steps.changes.outputs.skip != 'true'
       - if: steps.changes.outputs.skip != 'true'
-        run: npm ci
+        run: pnpm install --frozen-lockfile
       - if: steps.changes.outputs.skip != 'true'
-        run: npm run validate
+        run: pnpm run validate
       - name: Bundle
         if: steps.changes.outputs.skip != 'true'
         run: |
           V=$(node scripts/next-version.mjs)
           echo "V=$V" >> "$GITHUB_ENV"
-          npx chordl-voicing bundle --out dist --version "$V"
+          pnpm run bundle --version "$V"
           npm version --no-git-tag-version "${V#v}"
       - uses: actions/upload-artifact@v4
         if: steps.changes.outputs.skip != 'true'
