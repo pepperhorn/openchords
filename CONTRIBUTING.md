@@ -2,12 +2,18 @@
 
 Everything you contribute is released under CC0. Every commit needs a DCO sign-off, so use `git commit -s`.
 
+For work in this checkout, use Node.js 22 (latest patch) and pnpm 10.33.0, as pinned in `package.json`.
+
+```bash
+pnpm install --frozen-lockfile
+```
+
 ## Ways in
 
 1. **Direct pull request.** Add a voicing with the CLI:
 
    ```bash
-   npx @pepperhorn/chordl-voicing new --chord C:maj7 --instrument guitar --frets x32000 --author gh:<your-handle>
+   pnpm exec chordl-voicing new --chord C:maj7 --instrument guitar --frets x32000 --author gh:your-handle
    ```
 
 2. **Partner intake.** Apps send reviewed voicings as one pull request per voicing.
@@ -24,6 +30,6 @@ Everything you contribute is released under CC0. Every commit needs a DCO sign-o
 Before you push:
 
 ```bash
-npm run format -- --check
-npm run validate
+pnpm run format --check
+pnpm run validate
 ```

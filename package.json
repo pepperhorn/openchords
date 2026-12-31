@@ -5,13 +5,15 @@
   "license": "CC0-1.0",
   "repository": { "type": "git", "url": "git+https://github.com/pepperhorn/openchords.git" },
   "files": ["dist"],
+  "packageManager": "pnpm@10.33.0",
   "scripts": {
-    "test": "node --test",
-    "validate": "chordl-voicing validate --licences licences.json && npm test",
+    "test": "node -e \"if (!require('node:fs').globSync('test/**/*.test.mjs').length) { console.error('No test files found'); process.exit(1); }\" && node --test \"test/**/*.test.mjs\"",
+    "validate": "chordl-voicing validate --licences licences.json && pnpm test",
     "format": "chordl-voicing format",
     "bundle": "chordl-voicing bundle --out dist"
   },
   "devDependencies": {
-    "@pepperhorn/chordl-voicing": "0.2.0"
+    "@pepperhorn/chordl-voicing": "0.2.0",
+    "tonal": "6.4.3"
   }
 }
